@@ -8,7 +8,7 @@ require_once __DIR__ . "/../../php/code/log/comprobar-sesion.php";
 
 $head_titulo_pagina = "Grupos De Estudio";
 $head_ruta_base = "../../";
-$head_rutas_de_archivos_css = [];
+$head_rutas_de_archivos_css = ["assets/css/components/tarjetas.css"];
 require __DIR__ . "/../../php/includes/head.php";
 
 $header_rutas_menu_hamburguesa = [
@@ -42,9 +42,22 @@ if (isset($stmt)) {
     $grupos_estudio = $stmt->fetch() ?? [];
 }
 
+// DATOS DE LA BASE DE DATOS (SE CARGAN DESPUES)
+$grupos_materia = "";
+$grupos_lista = [];
 ?>
 
+<main class="contenido">
+    <h2 class="titulo-pagina">Grupos de estudio<?= !empty($grupos_materia) ? " (".e($grupos_materia).")" : "" ?>:</h2>
 
+    <section class="tarjetas-lista">
+        <?php foreach ($grupos_lista as $tarjeta_grupo) {
+            $tarjeta_grupo_propio = false;
+            require __DIR__ . "/../../php/includes/tarjeta-grupo.php";
+        } ?>
+    </section>
+    <?php if (empty($grupos_lista)) { echo '<p class="listado-vacio">Todavía no hay grupos de estudio para mostrar.</p>'; } ?>
+</main>
 
 <?php
 $pop_up_error_ruta_redirigir_mensaje = "html/user/grupos-estudio.php";
@@ -52,6 +65,6 @@ require __DIR__ . "/../../php/includes/pop-up-error.php";
 
 $footer_ruta_enlace_iniciar_sesion = "";
 $footer_ruta_enlace_crear_cuenta = "";
-$footer_ruta_enlace_cerrar_sesion = "html/logging/cerrar-sesion.php";
+$footer_ruta_enlace_cerrar_sesion = "php/code/log/cerrar-sesion.php";
 require __DIR__ . "/../../php/includes/footer.php";
 ?>

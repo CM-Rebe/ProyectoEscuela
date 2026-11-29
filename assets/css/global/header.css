@@ -1,0 +1,150 @@
+/* ENCABEZADO */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--c-blanco);
+    border-bottom: 1px solid var(--c-titulos);
+}
+
+header h1 {
+    font-size: 1rem;
+    color: var(--c-titulos);
+}
+
+.encabezado-titulo {
+    order: 1;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    gap: 0.75rem;
+}
+
+/* BOTON HAMBURGUESA */
+.boton-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.5rem;
+    background-color: var(--c-botones);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.boton-menu span {
+    display: block;
+    height: 3px;
+    background-color: var(--c-blanco);
+    border-radius: 2px;
+}
+
+/* LOGO (CIRCULO AMARILLO) */
+.logo-encabezado {
+    order: 2;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* BUSCADOR */
+.buscador {
+    order: 3;
+    flex: 1 1 100%;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.buscador input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 6px;
+    background-color: var(--c1-background);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.buscador button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--c-titulos);
+    color: var(--c-blanco);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* MENU LATERAL */
+.menu-casilla { display: none; }
+
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: min(16rem, 80vw);
+    height: 100%;
+    padding: 1rem 1.25rem;
+    gap: 1rem;
+    align-items: flex-start;
+    background-color: var(--c2-background);
+    color: var(--c-blanco);
+    transform: translateX(-100%);
+    transition: transform 0.25s;
+}
+
+.menu-casilla:checked ~ .menu-lateral { transform: translateX(0); }
+
+.menu-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.menu-cerrar {
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.menu-lateral a,
+.menu-lateral p {
+    color: var(--c-blanco);
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.menu-lateral a:hover { text-decoration: underline; }
+
+.menu-actual {
+    font-weight: 700;
+    text-decoration: underline !important;
+}
+
+.menu-separador {
+    width: 100%;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* ESCRITORIO */
+@media (min-width: 768px) {
+    header { padding: 0.75rem 2rem; }
+
+    .encabezado-titulo { flex: 0 0 auto; }
+
+    .buscador {
+        order: 2;
+        flex: 1 1 0;
+    }
+
+    .logo-encabezado { order: 3; }
+}

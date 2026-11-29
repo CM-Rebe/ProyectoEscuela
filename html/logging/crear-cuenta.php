@@ -8,12 +8,12 @@ require_once __DIR__ . "/../../php/code/log/comprobar-sesion.php";
 
 $head_titulo_pagina = "Crear Cuenta";
 $head_ruta_base = "../../";
-$head_rutas_de_archivos_css = [];
+$head_rutas_de_archivos_css = ["assets/css/pages/logging.css"];
 require __DIR__ . "/../../php/includes/head.php";
 
 $header_rutas_menu_hamburguesa = [
     ["nombre" => "Inicio", "habilitada" => true, "direccion" => "index.php"],
-    ["nombre" => "Crear Cuenta", "habilitada" => false, "direccion" => ""],
+    ["nombre" => "Crear Cuenta", "habilitada" => false, "direccion" => "", "separador" => true],
     ["nombre" => "Inicia Sesión", "habilitada" => true, "direccion" => "html/logging/iniciar-sesion.php"],
 ];
 $header_mostrar_buscador = false;
@@ -21,6 +21,10 @@ $header_mostrar_filtro_materia = false;
 $header_mostrar_icono_usuario = false;
 require __DIR__ . "/../../php/includes/header.php";
 ?>
+
+<main class="logging contenedor-v">
+    <img class="logging-logo" src="assets/static/img/Logo AT.png" alt="Logo Apuntes Técnicos">
+    <h2 class="logging-titulo">Apuntes Técnicos<br>¡BIENVENIDO!</h2>
 
 <?php 
 $form_ruta_accion = "php/code/log/crear-cuenta.php";
@@ -102,6 +106,9 @@ $form_boton_volver = ["nombre" => "Volver", "ruta" => "index.php",];
 require_once __DIR__ . "/../../php/includes/formulario.php";
 
 ?>
+
+    <p class="logging-enlace">¿Ya tienes cuenta? <a href="html/logging/iniciar-sesion.php">Inicia sesión</a></p>
+</main>
 
 <?php
 $pop_up_error_ruta_redirigir_mensaje = "html/logging/crear-cuenta.php";

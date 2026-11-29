@@ -1,0 +1,8 @@
+footer {
+    padding: 1rem;
+    background-color: var(--c-titulos);
+    color: var(--c-blanco);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: center;
+}

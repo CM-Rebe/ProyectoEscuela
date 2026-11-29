@@ -8,7 +8,7 @@ require_once __DIR__ . "/../../../php/code/log/comprobar-sesion.php";
 
 $head_titulo_pagina = "Editar Grupos";
 $head_ruta_base = "../../../";
-$head_rutas_de_archivos_css = [];
+$head_rutas_de_archivos_css = ["assets/css/pages/formulario-crud.css"];
 require __DIR__ . "/../../../php/includes/head.php";
 
 $header_rutas_menu_hamburguesa = [
@@ -28,7 +28,7 @@ $header_mostrar_filtro_materia = false;
 $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../../php/includes/header.php";
 
-$grupos_estudio_id = $_POST["grupos_estudio_id"] ?? mensaje("Información:","No se ha seleccionado un grupo de estudio, por favor, seleccione una",4,"html/user/ver-mis-grupos-estudio.php");
+$grupos_estudio_id = $_POST["grupos_estudio_id"] ?? mensaje("Información:","No se ha seleccionado un grupo de estudio, por favor, seleccione una",4,"html/user/crud-grupos-estudio/ver-mis-grupos-estudio.php");
 ?>
 
 <main>
@@ -146,6 +146,6 @@ require __DIR__ . "/../../../php/includes/pop-up-error.php";
 
 $footer_ruta_enlace_iniciar_sesion = "";
 $footer_ruta_enlace_crear_cuenta = "";
-$footer_ruta_enlace_cerrar_sesion = "html/logging/cerrar-sesion.php";
+$footer_ruta_enlace_cerrar_sesion = "php/code/log/cerrar-sesion.php";
 require __DIR__ . "/../../../php/includes/footer.php";
 ?>

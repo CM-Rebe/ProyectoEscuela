@@ -1,0 +1,35 @@
+/* CREAR CUENTA E INICIAR SESION */
+.logging {
+    width: min(24rem, 100% - 2rem);
+    margin: 2rem auto;
+    gap: 0.75rem;
+}
+
+.logging-logo {
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.logging-titulo {
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+/* EL FORMULARIO VA SIN CAJA EN ESTAS PANTALLAS */
+.logging .formulario {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+}
+
+/* OCULTA EL ENLACE VOLVER CUANDO NO SE USA */
+.logging .formulario > a:empty { display: none; }
+
+.logging-enlace {
+    font-size: 0.75rem;
+    text-align: center;
+}

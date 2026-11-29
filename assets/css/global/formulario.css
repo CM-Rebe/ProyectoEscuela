@@ -1,0 +1,66 @@
+.formulario {
+    width: min(40rem, 100% - 2rem);
+    margin: 1.5rem auto;
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 8px;
+    background-color: var(--c1-background);
+}
+
+.formulario h2 {
+    font-size: 1.1rem;
+    color: var(--c-botones);
+}
+
+.formulario label {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--c-botones);
+}
+
+.formulario input,
+.formulario textarea,
+.formulario select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 6px;
+    background-color: var(--c1-background);
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--c-botones);
+}
+
+.formulario textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+    outline: 2px solid var(--c2-background);
+}
+
+/* BOTON ENVIAR */
+.formulario button[type="submit"] {
+    margin-top: 1rem;
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--c-titulos);
+    color: var(--c-blanco);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* ENLACE VOLVER */
+.formulario > a {
+    font-size: 0.75rem;
+    text-align: center;
+}

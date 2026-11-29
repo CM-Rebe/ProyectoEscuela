@@ -1,0 +1,83 @@
+/* FORMULARIOS DE CREAR, EDITAR Y ELIMINAR (APUNTES Y GRUPOS DE ESTUDIO) */
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 0.5rem;
+    width: min(48rem, 100% - 2rem);
+    padding: 1.5rem;
+}
+
+/* TITULO, ETIQUETAS Y CAMPOS OCUPAN TODO EL ANCHO */
+.formulario > h2,
+.formulario > label,
+.formulario > input,
+.formulario > textarea,
+.formulario > select { grid-column: 1 / -1; }
+
+.formulario > h2 { font-size: 1.25rem; }
+
+/* OCULTA LAS ETIQUETAS VACIAS (CAMPOS OCULTOS) */
+.formulario > label[for=""] { display: none; }
+
+.formulario ::placeholder {
+    color: var(--c-botones);
+    opacity: 0.55;
+}
+
+.formulario textarea { min-height: 7rem; }
+
+/* CAMPO DE ARCHIVO */
+.formulario input[type="file"] {
+    padding: 0.4rem 0.5rem;
+    background-color: var(--c-blanco);
+}
+
+.formulario input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 6px;
+    background-color: var(--c-blanco);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--c-botones);
+    cursor: pointer;
+}
+
+/* BOTONES: CANCELAR (ENLACE VOLVER) Y ENVIAR */
+.formulario > a,
+.formulario > button[type="submit"] {
+    align-self: stretch;
+    margin-top: 1rem;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.formulario > a {
+    order: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--c-borde);
+    background-color: var(--c-blanco);
+    color: var(--c-botones);
+    text-decoration: none;
+}
+
+.formulario > button[type="submit"] {
+    order: 2;
+    margin-top: 0;
+    border: 1px solid var(--c-titulos);
+}
+
+/* ESCRITORIO */
+@media (min-width: 768px) {
+    .formulario { grid-template-columns: auto auto 1fr; }
+
+    .formulario > button[type="submit"] { margin-top: 1rem; }
+}

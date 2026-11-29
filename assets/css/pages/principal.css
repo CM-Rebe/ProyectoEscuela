@@ -1,0 +1,32 @@
+/* TIPO DE MATERIA (TEORIA / TALLER) */
+.materias-tipo {
+    margin: 1rem 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--c-titulos);
+}
+
+/* LISTA DE MATERIAS */
+.materias-lista {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+.materia-item {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 6px;
+    background-color: var(--c1-background);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--c-botones);
+}
+
+.materia-item:hover { background-color: var(--c-blanco); }
+
+/* ESCRITORIO */
+@media (min-width: 768px) {
+    .materias-lista { grid-template-columns: 1fr 1fr; }
+}

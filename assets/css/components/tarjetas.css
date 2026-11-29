@@ -1,0 +1,84 @@
+/* TARJETAS */
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: 1rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 8px;
+    background-color: var(--c1-background);
+}
+
+.tarjeta-etiqueta {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--c-titulos);
+}
+
+.tarjeta h3 {
+    font-size: 1rem;
+    color: var(--c-botones);
+}
+
+.tarjeta-subtitulo {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--c-botones);
+}
+
+.tarjeta p { font-size: 0.8rem; }
+
+.tarjeta .boton,
+.tarjeta .boton-secundario { margin-top: 0.5rem; }
+
+/* LISTA DE TARJETAS */
+.tarjetas-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+/* DATOS EN FILA (FECHA, HORA, LUGAR) */
+.tarjeta-fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+}
+
+/* BOTONES DE LA TARJETA */
+.tarjeta-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.tarjeta-botones .boton-secundario,
+.tarjeta-voto .boton-secundario {
+    margin-top: 0;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.75rem;
+}
+
+/* VOTOS */
+.tarjeta .tarjeta-votos { font-size: 0.75rem; }
+
+.tarjeta-votos-fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.tarjeta-voto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+}
+
+.tarjeta .tarjeta-voto p { font-size: 0.7rem; }

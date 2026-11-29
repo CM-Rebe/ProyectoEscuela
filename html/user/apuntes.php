@@ -8,7 +8,7 @@ require_once __DIR__ . "/../../php/code/log/comprobar-sesion.php";
 
 $head_titulo_pagina = "Apuntes";
 $head_ruta_base = "../../";
-$head_rutas_de_archivos_css = [];
+$head_rutas_de_archivos_css = ["assets/css/components/tarjetas.css"];
 require __DIR__ . "/../../php/includes/head.php";
 
 $header_rutas_menu_hamburguesa = [
@@ -32,7 +32,7 @@ $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../php/includes/header.php";
 ?>
 
-<main>
+<main class="contenido">
 
 </main>
 
@@ -40,6 +40,6 @@ require __DIR__ . "/../../php/includes/header.php";
 $pop_up_error_ruta_redirigir_mensaje = "html/user/apuntes.php";
 require __DIR__ . "/../../php/includes/pop-up-error.php";
 
-$footer_ruta_enlace_cerrar_sesion = "html/logging/cerrar-sesion.php";
+$footer_ruta_enlace_cerrar_sesion = "php/code/log/cerrar-sesion.php";
 require __DIR__ . "/../../php/includes/footer.php";
 ?>

@@ -1,0 +1,64 @@
+/* PORTADA */
+.portada {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 8px;
+    background-color: rgba(102, 149, 35, 0.12);
+}
+
+.portada-etiqueta {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--c-titulos);
+}
+
+.portada h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+
+.portada-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.portada-nota { font-size: 0.75rem; }
+
+/* VISTA PREVIA */
+.vista-titulo {
+    margin: 1.5rem 0 0.75rem;
+    font-size: 1rem;
+    color: var(--c-botones);
+}
+
+.vista-tarjetas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+/* INVITACION A PARTICIPAR */
+.participar {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 8px;
+}
+
+.participar h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+    color: var(--c-botones);
+}
+
+.participar p { font-size: 0.8rem; }
+
+/* ESCRITORIO */
+@media (min-width: 768px) {
+    .vista-tarjetas { grid-template-columns: 1fr 1fr; }
+}

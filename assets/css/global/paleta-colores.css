@@ -5,4 +5,13 @@
     --c-detalles: rgb(239, 232, 66);
     --c-botones: rgb(149, 89, 16);
     --c-debug: rgb(255, 0, 0);
+
+    --c-blanco: rgb(255, 255, 255);
+    --c-texto: rgb(40, 40, 40);
+    --c-borde: rgb(160, 200, 110);
+
+    --c-error: rgb(200, 40, 40);
+    --c-aviso: rgb(230, 180, 20);
+    --c-exito: rgb(46, 140, 60);
+    --c-info: rgb(40, 100, 190);
 }

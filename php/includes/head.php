@@ -25,6 +25,12 @@ $head_rutas_de_archivos_css = $head_rutas_de_archivos_css ?? [];
     <link rel="stylesheet" href="assets/css/global/paleta-colores.css">
     <link rel="stylesheet" href="assets/css/global/selector-universal.css">
     <link rel="stylesheet" href="assets/css/global/contenedores.css">
+    <link rel="stylesheet" href="assets/css/global/base.css">
+    <link rel="stylesheet" href="assets/css/global/botones.css">
+    <link rel="stylesheet" href="assets/css/global/header.css">
+    <link rel="stylesheet" href="assets/css/global/footer.css">
+    <link rel="stylesheet" href="assets/css/global/formulario.css">
+    <link rel="stylesheet" href="assets/css/global/pop-up-error.css">
 
     <?php foreach ($head_rutas_de_archivos_css as $rutas) {
         echo '<link rel="stylesheet" href="'.e($rutas).'">';

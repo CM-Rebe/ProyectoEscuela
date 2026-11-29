@@ -1,0 +1,36 @@
+/* ESTILOS BASE DE LA PAGINA */
+html { font-size: 16px; }
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    background-color: var(--c1-background);
+    color: var(--c-texto);
+}
+
+/* EL FOOTER SIEMPRE QUEDA ABAJO */
+body > footer { margin-top: auto; }
+
+h1, h2, h3 { color: var(--c-titulos); }
+
+a { color: var(--c-botones); }
+
+img { max-width: 100%; display: block; }
+
+/* CONTENEDOR CENTRAL DE LAS PAGINAS */
+.contenido {
+    width: min(75rem, 100% - 2rem);
+    margin: 1.5rem auto;
+}
+
+/* TITULO DE PAGINA */
+.titulo-pagina {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--c-botones);
+}
+
+/* MENSAJE CUANDO NO HAY DATOS */
+.listado-vacio { font-size: 0.85rem; }

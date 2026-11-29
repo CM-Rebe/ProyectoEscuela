@@ -1,0 +1,28 @@
+/* ENCABEZADO DE MIS APUNTES Y MIS GRUPOS DE ESTUDIO */
+.encabezado-pagina {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.encabezado-pagina .titulo-pagina {
+    margin-bottom: 0;
+    font-size: 1.25rem;
+}
+
+.pagina-descripcion { font-size: 0.85rem; }
+
+.pagina-contador {
+    margin: 0.25rem 0 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--c-botones);
+}
+
+/* TARJETAS MAS ANCHAS: 3 POR FILA EN ESCRITORIO */
+.tarjetas-lista-mis {
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+}

@@ -1,0 +1,58 @@
+/* CAJAS DEL PERFIL */
+.perfil-caja {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 8px;
+    background-color: var(--c1-background);
+}
+
+.perfil-caja h2 {
+    font-size: 0.95rem;
+    color: var(--c-botones);
+}
+
+.perfil-dato {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--c-botones);
+}
+
+.perfil-dato span {
+    font-weight: 400;
+    color: var(--c-texto);
+}
+
+/* APUNTES Y GRUPOS DEL USUARIO */
+.perfil-columnas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.perfil-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--c-borde);
+    border-radius: 6px;
+    background-color: var(--c-blanco);
+}
+
+.perfil-item-titulo {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--c-botones);
+}
+
+/* ESCRITORIO */
+@media (min-width: 768px) {
+    .perfil-columnas {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
