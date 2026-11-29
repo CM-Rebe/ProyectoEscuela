@@ -28,7 +28,9 @@ require __DIR__ . "/../../php/includes/header.php";
 $stmt = ejecutar_consulta_sql("SELECT usuarios_id,nombre,apellido,curso,email 
 FROM usuarios WHERE usuarios_id = ?",[$_SESSION["usuarios_id"]]);
 
-$usuario = $stmt->fetch() ?? mensaje("Error:","Hubo un error al obtener el perfil del usuario",2,"principal.php");
+if (isset($stmt)) {
+    $usuario = $stmt->fetch() ?? mensaje("Error:","Hubo un error al obtener el perfil del usuario",2,"principal.php");
+}
 ?>
 
 

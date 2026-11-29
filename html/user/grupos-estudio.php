@@ -20,10 +20,27 @@ $header_rutas_menu_hamburguesa = [
     ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/curd-apuntes/ver-mis-apuntes.php"],
     ["nombre" => "Mis grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/ver-mis-grupos-estudio.php"],
 ];
+
+$buscador_consulta_sin_valor = "SELECT GE.usuarios_id AS usuarios_id,GE.nombre AS grupos_estudio_nombre,GE.tema_repasar AS tema_repasar,
+GE.fecha AS fecha,GE.hora AS hora,GE.lugar AS lugar,GE.cantidad_maxima AS cantidad_maxima,M.nombre AS materias_nombre
+FROM materias M LEFT JOIN grupos_estudio GE
+ON M.materias_id = GE.materias_id";
+
+$buscador_consulta_con_valor = "SELECT GE.usuarios_id AS usuarios_id,GE.nombre AS grupos_estudio_nombre,GE.tema_repasar AS tema_repasar,
+GE.fecha AS fecha,GE.hora AS hora,GE.lugar AS lugar,GE.cantidad_maxima AS cantidad_maxima,M.nombre AS materias_nombre
+FROM materias M LEFT JOIN grupos_estudio GE
+ON M.materias_id = GE.materias_id
+WHERE GE.nombre = ?";
+require __DIR__ . "/../../php/includes/buscador.php";
+
 $header_mostrar_buscador = true;
 $header_mostrar_filtro_materia = true;
 $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../php/includes/header.php";
+
+if (isset($stmt)) {
+    $grupos_estudio = $stmt->fetch() ?? [];
+}
 
 ?>
 

@@ -25,6 +25,8 @@ $header_mostrar_filtro_materia = false;
 $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../php/includes/header.php";
 
+
+
 $stmt = ejecutar_consulta_sql("SELECT nombre,apellido,curso FROM usuarios",[]);
 $usuarios = $stmt->fetchAll();
 ?>

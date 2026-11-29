@@ -31,6 +31,7 @@ require __DIR__ . "/../../../php/includes/header.php";
 $apuntes_id = $_POST["apuntes_id"] ?? mensaje("Información:","Apunte no seleccionado, seleccione uno",4,"ver-mis-apuntes.php");
 ?>
 
+<main>
 <?php 
 $stmt = ejecutar_consulta_sql("SELECT nombre FROM materias",[]);
 $opciones = [];
@@ -120,6 +121,7 @@ $form_boton_volver = ["nombre" => "Volver", "ruta" => "html/user/crud-apuntes/ve
 require_once __DIR__ . "/../../php/includes/formulario.php";
 
 ?>
+</main>
 
 <?php
 $pop_up_error_ruta_redirigir_mensaje = "html/user/crud-apuntes/editar-mis-apuntes.php";
