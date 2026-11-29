@@ -20,13 +20,21 @@ $header_rutas_menu_hamburguesa = [
     ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/curd-apuntes/ver-mis-apuntes.php"],
     ["nombre" => "Mis grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/ver-mis-grupos-estudio.php"],
 ];
+
+$buscador_consulta_sin_valor = "SELECT * FROM apuntes";
+$buscador_consulta_con_valor = "SELECT * FROM apuntes WHERE nombre LIKE ?";
+require __DIR__ . "/../../php/includes/buscador.php";
+
 $header_mostrar_buscador = true;
 $header_mostrar_filtro_materia = true;
+$header_ruta_form_buscador_y_filtro_materia = "html/user/apuntes.php";
 $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../php/includes/header.php";
 ?>
 
+<main>
 
+</main>
 
 <?php
 $pop_up_error_ruta_redirigir_mensaje = "html/user/apuntes.php";

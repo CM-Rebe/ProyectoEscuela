@@ -6,6 +6,9 @@ $header_rutas_menu_hamburguesa = $header_rutas_menu_hamburguesa ?? [];
 /** @var bool $header_mostrar_buscador Show the search in the header */
 $header_mostrar_buscador = $header_mostrar_buscador ?? false;
 
+/** @var bool $header_ruta_form_buscador Define the route from send user search to search an a value */
+$header_ruta_form_buscador_y_filtro_materia = $header_ruta_form_buscador_y_filtro_materia ?? "";
+
 /** @var bool $header_mostrar_filtro_materia Shows the subject filter in the header */
 $header_mostrar_filtro_materia = $header_mostrar_filtro_materia ?? false;
 
@@ -43,6 +46,25 @@ $header_mostrar_icono_usuario = $header_mostrar_icono_usuario ?? false;
 </aside>
 <nav>
     <?php if ($header_mostrar_buscador) {
-        
+        echo '
+            <form action="'.e($header_ruta_form_buscador_y_filtro_materia).'" method="POST">
+                <input type="text" name="buscador" required>
+            </form>
+        ';
+    } ?>
+    <?php if ($header_mostrar_filtro_materia) {
+        $stmt = ejecutar_consulta_sql("SELECT materias_id,nombre FROM materias",[]);
+        $opciones = [];
+        if (isset($stmt)) { $opciones = $stmt->fetchAll(); }
+        echo '<form action="'.e($header_ruta_form_buscador_y_filtro_materia).'" method="POST">';
+            crear_campo_formulario([],[
+                "campo_tipo" => "select",
+                "id" => "materias_id",
+                "name" => "materias_id",
+                "required" => "required",
+                "opciones" => $opciones ?? [],
+            ],);
+        echo '</form>';
     } ?>
 </nav>
+

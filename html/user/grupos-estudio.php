@@ -24,6 +24,7 @@ $header_mostrar_buscador = true;
 $header_mostrar_filtro_materia = true;
 $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../php/includes/header.php";
+
 ?>
 
 

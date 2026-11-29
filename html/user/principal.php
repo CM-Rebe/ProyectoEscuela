@@ -20,10 +20,14 @@ $header_rutas_menu_hamburguesa = [
     ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/curd-apuntes/ver-mis-apuntes.php"],
     ["nombre" => "Mis grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/ver-mis-grupos-estudio.php"],
 ];
+
 $header_mostrar_buscador = false;
 $header_mostrar_filtro_materia = false;
 $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../php/includes/header.php";
+
+$stmt = ejecutar_consulta_sql("SELECT nombre,curso,descripcion FROM materias",[]);
+$materias = $stmt->fetchAll();
 ?>
 
 

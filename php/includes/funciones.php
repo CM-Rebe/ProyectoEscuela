@@ -41,7 +41,7 @@ function regex_cadena(string $regex,string $palabra) : bool {
  * @param array $parametros
  * The sql params contained in an array
  */
-function ejecutar_consulta_sql(string $sql,array $parametros) {
+function ejecutar_consulta_sql(string $sql,array $parametros = []) {
     try {
         $pdo = conexion() ?? "";
 
