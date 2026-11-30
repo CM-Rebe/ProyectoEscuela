@@ -17,7 +17,7 @@ $header_rutas_menu_hamburguesa = [
     ["nombre" => "Apuntes", "habilitada" => true, "direccion" => "html/user/apuntes.php"],
     ["nombre" => "Grupos Estudio", "habilitada" => true, "direccion" => "html/user/grupos-estudio.php"],
     ["nombre" => "Ranking", "habilitada" => true, "direccion" => "html/user/ranking.php"],
-    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/curd-apuntes/ver-mis-apuntes.php"],
+    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/crud-apuntes/ver-mis-apuntes.php"],
     ["nombre" => "Mis grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/ver-mis-grupos-estudio.php"],
     ["nombre" => "Crear grupos de estudio", "habilitada" => false, "direccion" =>"html/user/crud-grupos-estudio/crear-mis-grupos-estudio.php"],
     ["nombre" => "Editar grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/editar-mis-grupos-estudio.php"],
@@ -37,15 +37,29 @@ $opciones = [];
 if (!empty($stmt)) {
     foreach ($stmt->fetchAll() as $fila) {
         $opciones[] = [
-            "materias_id" => $fila["nombre"],
+            "materias_id" => $fila["materias_id"],
             "nombre" => $fila["nombre"],
         ];
     }
 }
 
-$form_ruta_accion = "php/";
+$form_ruta_accion = "php/code/user/crud-grupos-estudio/crear-mis-grupos-estudio.php";
 $form_titulo = "Crea un Grupo de Estudio";
 $form_datos = [
+    [
+        "label" => ["name" => "Nombre", "for" => "nombre"],
+        "campo" => [
+            "campo_tipo" => "input",
+            "id" => "nombre",
+            "name" => "nombre",
+            "type" => "text",
+            "placeholder" => "Ingrese el nombre del grupo",
+            "required" => "required",
+            "autocomplete" => "name",
+            "minlength" => 4,
+            "maxlength" => 50,
+        ],
+    ],
     [
         "label" => ["name" => "Materia", "for" => "materias_id"],
         "campo" => [
@@ -117,7 +131,7 @@ $form_datos = [
             "required" => "required",
             "autocomplete" => "off",
             "min" => 2,
-            "max" => 30,
+            "max" => 10,
         ],
     ],
 ];

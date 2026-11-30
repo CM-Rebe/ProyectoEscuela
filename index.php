@@ -19,7 +19,7 @@ $header_rutas_menu_hamburguesa = [
     ["nombre" => "Crea una Cuenta", "habilitada" => true,"direccion" => "html/logging/crear-cuenta.php", "separador" => true],
     ["nombre" => "Inicia Sesión", "habilitada" => true,"direccion" => "html/logging/iniciar-sesion.php"],
 ];
-$header_mostrar_buscador = true;
+$header_mostrar_buscador = false;
 $header_mostrar_filtro_materia = false;
 $header_mostrar_icono_usuario = false;
 require __DIR__ . "/php/includes/header.php";
@@ -35,15 +35,13 @@ $inicio_grupos = [];
     <section class="portada">
         <p class="portada-etiqueta">Bienvenida a Apuntes Técnicos</p>
         <h2>Todo lo que necesitas para estudiar, en un solo lugar.</h2>
-        <p>Explora apuntes por materia, encuentra grupos de estudio y aprende junto a otros estudiantes.</p>
         <div class="portada-botones">
-            <a class="boton" href="html/user/principal.php">Explorar apuntes</a>
-            <a class="boton-secundario" href="html/user/grupos-estudio.php">Ver grupos de estudio</a>
+            <a class="boton" href="html/logging/iniciar-sesion.php">Iniciar Sesión</a>
+            <a class="boton-secundario" href="html/logging/crear-cuenta.php">Crear Cuenta</a>
         </div>
-        <p class="portada-nota">Puedes explorar sin cuenta; inicia sesión para compartir, votar o unirte a un grupo.</p>
+        <p class="portada-nota">Inicia sesión para votar o unirte a un grupo.</p>
     </section>
 
-    <!-- VISTA PREVIA -->
     <h2 class="vista-titulo">Una vista de lo que encontrarás</h2>
     <section class="vista-tarjetas">
 

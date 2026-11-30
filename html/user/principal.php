@@ -17,7 +17,7 @@ $header_rutas_menu_hamburguesa = [
     ["nombre" => "Apuntes", "habilitada" => true, "direccion" => "html/user/apuntes.php"],
     ["nombre" => "Grupos Estudio", "habilitada" => true, "direccion" => "html/user/grupos-estudio.php"],
     ["nombre" => "Ranking", "habilitada" => true, "direccion" => "html/user/ranking.php"],
-    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/curd-apuntes/ver-mis-apuntes.php"],
+    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/crud-apuntes/ver-mis-apuntes.php"],
     ["nombre" => "Mis grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/ver-mis-grupos-estudio.php"],
 ];
 
@@ -30,6 +30,7 @@ $stmt = ejecutar_consulta_sql("SELECT nombre,curso,descripcion FROM materias",[]
 $materias = $stmt->fetchAll();
 ?>
 
+<h1>Hola hola, tienes tantas cosas por mirar, (mentira) así que mira el menú hamburguesa (arriba a la izquierda)</h1>
 
 <?php
 $pop_up_error_ruta_redirigir_mensaje = "html/user/principal.php";

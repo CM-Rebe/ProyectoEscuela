@@ -7,14 +7,15 @@ $nombre = $_POST["nombre"] ?? null;
 $curso = $_POST["curso"] ?? null;
 $descripcion = $_POST["descripcion"] ?? null;
 
-function actualizar_columna(string $columna,mixed $dato,int $materias_id) {
-    if (isset($dato)) {
+function actualizar_columna(string $columna,mixed $dato,int $materias_id) : int {
+    if (!empty($dato)) {
         $stmt = ejecutar_consulta_sql("UPDATE materias
         SET ".$columna." = ? WHERE materias_id = ?", [$dato,$materias_id]) 
         ?? mensaje("Error:","Error en la base de datos",1,"../../../../html/admin/crud-materias/editar-materias.php");
         if ($stmt->rowCount() > 0) {return 1;}
         return 0;
     }
+    return 0;
 }
 
 $hubo_actualizacion = 0;

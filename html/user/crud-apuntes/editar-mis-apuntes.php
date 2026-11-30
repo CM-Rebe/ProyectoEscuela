@@ -17,10 +17,10 @@ $header_rutas_menu_hamburguesa = [
     ["nombre" => "Apuntes", "habilitada" => true, "direccion" => "html/user/apuntes.php"],
     ["nombre" => "Grupos Estudio", "habilitada" => true, "direccion" => "html/user/grupos-estudio.php"],
     ["nombre" => "Ranking", "habilitada" => true, "direccion" => "html/user/ranking.php"],
-    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/curd-apuntes/ver-mis-apuntes.php"],
-    ["nombre" => "Crear apunte", "habilitada" => true, "direccion" => "html/user/curd-apuntes/crear-mis-apuntes.php"],
-    ["nombre" => "Editar apunte", "habilitada" => false, "direccion" => "html/user/curd-apuntes/editar-mis-apuntes.php"],
-    ["nombre" => "Eliminar apunte", "habilitada" => true, "direccion" => "html/user/curd-apuntes/eliminar-mis-apuntes.php"],
+    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/crud-apuntes/ver-mis-apuntes.php"],
+    ["nombre" => "Crear apunte", "habilitada" => true, "direccion" => "html/user/crud-apuntes/crear-mis-apuntes.php"],
+    ["nombre" => "Editar apunte", "habilitada" => false, "direccion" => "html/user/crud-apuntes/editar-mis-apuntes.php"],
+    ["nombre" => "Eliminar apunte", "habilitada" => true, "direccion" => "html/user/crud-apuntes/eliminar-mis-apuntes.php"],
     ["nombre" => "Mis grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/ver-mis-grupos-estudio.php"],
 ];
 $header_mostrar_buscador = false;
@@ -33,16 +33,19 @@ $apuntes_id = $_POST["apuntes_id"] ?? mensaje("Información:","Apunte no selecci
 
 <main>
 <?php 
-$stmt = ejecutar_consulta_sql("SELECT nombre FROM materias",[]);
+$stmt = ejecutar_consulta_sql("SELECT materias_id,nombre FROM materias",[]);
 $opciones = [];
 
 if (!empty($stmt)) {
     foreach ($stmt->fetchAll() as $i => $fila) {
-        $opciones[$i = $fila["nombre"]];
+        $opciones[] = [
+            "materias_id" => $fila["materias_id"],
+            "nombre" => $fila["nombre"],
+        ];
     }
 }
 
-$form_ruta_accion = "php/";
+$form_ruta_accion = "php/code/user/crud-apuntes/editar-mis-apuntes.php";
 $form_titulo = "Editar Un Apunte";
 $form_datos = [
     [
@@ -50,6 +53,7 @@ $form_datos = [
         "campo" => [
             "campo_tipo" => "input",
             "name" => "apuntes_id",
+            "value" => $apuntes_id,
             "type" => "hidden",
             "required" => "required",
         ],
@@ -117,14 +121,14 @@ $form_datos = [
     ],
 ];
 $form_nombre_boton_submit = "Editar Apunte";
-$form_boton_volver = ["nombre" => "Volver", "ruta" => "html/user/curd-apuntes/ver-mis-apuntes.php",];
+$form_boton_volver = ["nombre" => "Volver", "ruta" => "html/user/crud-apuntes/ver-mis-apuntes.php",];
 require_once __DIR__ . "/../../../php/includes/formulario.php";
 
 ?>
 </main>
 
 <?php
-$pop_up_error_ruta_redirigir_mensaje = "html/user/curd-apuntes/editar-mis-apuntes.php";
+$pop_up_error_ruta_redirigir_mensaje = "html/user/crud-apuntes/editar-mis-apuntes.php";
 require __DIR__ . "/../../../php/includes/pop-up-error.php";
 
 $footer_ruta_enlace_iniciar_sesion = "";

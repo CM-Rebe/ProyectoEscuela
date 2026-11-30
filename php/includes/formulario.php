@@ -66,7 +66,7 @@ $form_boton_volver = $form_boton_volver ?? ["nombre" => "","ruta" => ""];
 
 ?>
 
-<form class="formulario" action="<?= e($form_ruta_accion) ?>" method="POST">
+<form class="formulario" action="<?= e($form_ruta_accion) ?>" method="POST" enctype="multipart/form-data">
     <h2><?= e($form_titulo) ?></h2>
     <?php foreach ($form_datos as $estructura_campo) {
         crear_campo_formulario(

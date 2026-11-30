@@ -17,7 +17,7 @@ $header_rutas_menu_hamburguesa = [
     ["nombre" => "Apuntes", "habilitada" => true, "direccion" => "html/user/apuntes.php"],
     ["nombre" => "Grupos Estudio", "habilitada" => true, "direccion" => "html/user/grupos-estudio.php"],
     ["nombre" => "Ranking", "habilitada" => true, "direccion" => "html/user/ranking.php"],
-    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/curd-apuntes/ver-mis-apuntes.php"],
+    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/crud-apuntes/ver-mis-apuntes.php"],
     ["nombre" => "Mis grupos de estudio", "habilitada" => false, "direccion" =>"html/user/crud-grupos-estudio/ver-mis-grupos-estudio.php"],
     ["nombre" => "Crear grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/crear-mis-grupos-estudio.php"],
     ["nombre" => "Editar grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/editar-mis-grupos-estudio.php"],
@@ -28,8 +28,44 @@ $header_mostrar_filtro_materia = true;
 $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../../php/includes/header.php";
 
-// DATOS DE LA BASE DE DATOS (SE CARGAN DESPUES)
-$mis_grupos_lista = [];
+$stmt = ejecutar_consulta_sql("SELECT GE.grupo_estudios_id AS grupo_estudios_id, GE.nombre AS grupo_estudios_nombre,GE.tema_repasar AS tema_repasar,GE.fecha AS fecha,GE.hora AS hora,GE.lugar AS lugar,GE.cantidad_maxima AS cantidad_maxima,
+M.nombre AS materias_nombre
+FROM grupo_estudios GE
+INNER JOIN usuarios U
+ON U.usuarios_id = GE.usuarios_id
+INNER JOIN materias M
+ON M.materias_id = GE.materias_id
+WHERE GE.usuarios_id = 
+".$_SESSION["usuarios_id"],[]);
+
+$buscador_consulta_con_valor = "SELECT GE.grupo_estudios_id AS grupo_estudios_id, GE.nombre AS grupo_estudios_nombre,GE.tema_repasar AS tema_repasar,GE.fecha AS fecha,GE.hora AS hora,GE.lugar AS lugar,GE.cantidad_maxima AS cantidad_maxima,
+M.nombre AS materias_nombre
+FROM grupo_estudios GE
+INNER JOIN usuarios U
+ON U.usuarios_id = GE.usuarios_id
+INNER JOIN materias M
+ON M.materias_id = GE.materias_id
+WHERE GE.usuarios_id = 
+".$_SESSION["usuarios_id"]." AND GE.nombre LIKE ?";
+require __DIR__ . "/../../../php/includes/buscador.php";
+
+$filtro_materia_consulta_con_valor = "SELECT GE.grupo_estudios_id AS grupo_estudios_id, GE.nombre AS grupo_estudios_nombre,GE.tema_repasar AS tema_repasar,GE.fecha AS fecha,GE.hora AS hora,GE.lugar AS lugar,GE.cantidad_maxima AS cantidad_maxima,
+M.nombre AS materias_nombre
+FROM grupo_estudios GE
+INNER JOIN usuarios U
+ON U.usuarios_id = GE.usuarios_id
+INNER JOIN materias M
+ON M.materias_id = GE.materias_id
+WHERE GE.usuarios_id = 
+".$_SESSION["usuarios_id"]." AND GE.materias_id = ?";
+
+if (isset($stmt)) {
+    $stmt = $stmt->fetchAll() ?? [];
+}
+else {
+    $stmt = [];
+}
+
 ?>
 
 <main class="contenido">
@@ -39,16 +75,33 @@ $mis_grupos_lista = [];
         <a class="boton" href="html/user/crud-grupos-estudio/crear-mis-grupos-estudio.php">Crear grupo</a>
     </section>
     <p class="pagina-descripcion">Consulta y administra los grupos de estudio que has creado.</p>
-    <p class="pagina-contador"><?= count($mis_grupos_lista) ?> grupos creados</p>
+    <p class="pagina-contador"><?= count($stmt) ?> grupos creados</p>
 
     <!-- LISTA DE TARJETAS -->
     <section class="tarjetas-lista tarjetas-lista-mis">
-        <?php foreach ($mis_grupos_lista as $tarjeta_grupo) {
-            $tarjeta_grupo_propio = true;
-            require __DIR__ . "/../../../php/includes/tarjeta-grupo.php";
+        <?php foreach ($stmt as $value) {
+            echo '
+                <section>
+                    <h2>'.e($value["grupo_estudios_nombre"] ?? "").'</h2>
+                    <p>TEMA A REPASAR: '.e($value["tema_repasar"] ?? "").'</p>
+                    <p>Materia: '.e($value["materias_nombre"] ?? "").'</p>
+                    <p>Fecha: '.e($value["fecha"] ?? "").'</p>
+                    <p>Hora: '.e($value["hora"] ?? "").'</p>
+                    <p>Lugar de reunión: '.e($value["lugar"] ?? "").'</p>
+                    <p>Cantidad máxima integrantes: '.e($value["cantidad_maxima"] ?? "").'</p>
+                    <form action="html/user/crud-grupos-estudio/editar-mis-grupos-estudio.php" method="post">
+                        <input type="hidden" name="grupo_estudios_id" value="'.e($value["grupo_estudios_id"] ?? "").'">
+                        <button type="submit">Editar</button>
+                    </form>
+                    <form action="html/user/crud-grupos-estudio/eliminar-mis-grupos-estudio.php" method="post">
+                        <input type="hidden" name="grupo_estudios_id" value="'.e($value["grupo_estudios_id"] ?? "").'">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </section>
+            ';
         } ?>
     </section>
-    <?php if (empty($mis_grupos_lista)) { echo '<p class="listado-vacio">Todavía no creaste grupos de estudio.</p>'; } ?>
+    <?php if (empty($stmt)) { echo '<p class="listado-vacio">Todavía no creaste grupos de estudio.</p>'; } ?>
 </main>
 
 <?php

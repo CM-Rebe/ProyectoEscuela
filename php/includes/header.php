@@ -36,7 +36,7 @@ $header_mostrar_icono_usuario = $header_mostrar_icono_usuario ?? false;
     <?php if ($header_mostrar_buscador) {
         echo '
             <form class="buscador" action="'.e($header_ruta_form_buscador_y_filtro_materia).'" method="POST">
-                <input type="text" name="buscador" placeholder="Materia, material y apuntes" required>
+                <input type="text" name="buscador" placeholder="Materia, material y apuntes">
                 <button type="submit">Buscar</button>
             </form>
         ';
@@ -75,10 +75,11 @@ $header_mostrar_icono_usuario = $header_mostrar_icono_usuario ?? false;
                 "campo_tipo" => "select",
                 "id" => "materias_id",
                 "name" => "materias_id",
-                "required" => "required",
                 "opciones" => $opciones ?? [],
             ],);
-        echo '</form>';
+            
+        echo '<button type="submit">Buscar</button>
+        </form>';
     } ?>
 </nav>
 

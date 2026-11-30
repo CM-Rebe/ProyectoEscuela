@@ -17,7 +17,7 @@ $header_rutas_menu_hamburguesa = [
     ["nombre" => "Apuntes", "habilitada" => true, "direccion" => "html/user/apuntes.php"],
     ["nombre" => "Grupos Estudio", "habilitada" => true, "direccion" => "html/user/grupos-estudio.php"],
     ["nombre" => "Ranking", "habilitada" => true, "direccion" => "html/user/ranking.php"],
-    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/curd-apuntes/ver-mis-apuntes.php"],
+    ["nombre" => "Mis apuntes", "habilitada" => true, "direccion" => "html/user/crud-apuntes/ver-mis-apuntes.php"],
     ["nombre" => "Mis grupos de estudio", "habilitada" => true, "direccion" =>"html/user/crud-grupos-estudio/ver-mis-grupos-estudio.php"],
 ];
 $header_mostrar_buscador = true;
@@ -25,17 +25,16 @@ $header_mostrar_filtro_materia = false;
 $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../php/includes/header.php";
 
-$stmt = ejecutar_consulta_sql("SELECT usuarios_id,nombre,apellido,curso,email 
-FROM usuarios WHERE usuarios_id = ?",[$_SESSION["usuarios_id"]]);
+$stmt = ejecutar_consulta_sql("SELECT nombre,
+apellido,curso FROM usuarios
+WHERE usuarios_id = ?",[$_SESSION["usuarios_id"]]);
 
 if (isset($stmt)) {
     $usuario = $stmt->fetch() ?? mensaje("Error:","Hubo un error al obtener el perfil del usuario",2,"principal.php");
 }
-
-// DATOS DE LA BASE DE DATOS (SE CARGAN DESPUES)
-$perfil_usuario = [];
-$perfil_apuntes = [];
-$perfil_grupos = [];
+else {
+    $usuario = [];
+}
 ?>
 
 <main class="contenido">
@@ -43,9 +42,9 @@ $perfil_grupos = [];
     <!-- DATOS DEL USUARIO -->
     <section class="perfil-caja">
         <h2>Tu perfil:</h2>
-        <p class="perfil-dato">NOMBRE: <span><?= e($perfil_usuario["nombre"] ?? "") ?></span></p>
-        <p class="perfil-dato">APELLIDO: <span><?= e($perfil_usuario["apellido"] ?? "") ?></span></p>
-        <p class="perfil-dato">CURSO: <span><?= e($perfil_usuario["curso"] ?? "") ?></span></p>
+        <p class="perfil-dato">NOMBRE: <span><?= e($usuario["nombre"] ?? "") ?></span></p>
+        <p class="perfil-dato">APELLIDO: <span><?= e($usuario["apellido"] ?? "") ?></span></p>
+        <p class="perfil-dato">CURSO: <span><?= e($usuario["curso"] ?? "") ?></span></p>
     </section>
 
     <section class="perfil-columnas">
@@ -53,25 +52,48 @@ $perfil_grupos = [];
         <!-- APUNTES DEL USUARIO -->
         <article class="perfil-caja">
             <h2>Tus apuntes:</h2>
-            <?php foreach ($perfil_apuntes as $apunte) { ?>
-                <div class="perfil-item">
-                    <p class="perfil-item-titulo"><?= e($apunte["titulo"] ?? "") ?></p>
-                    <p class="perfil-dato">MATERIA: <span><?= e($apunte["materia"] ?? "") ?></span></p>
-                </div>
-            <?php } ?>
-            <?php if (empty($perfil_apuntes)) { echo '<p class="listado-vacio">Todavía no publicaste apuntes.</p>'; } ?>
+            <?php 
+                $stmt = ejecutar_consulta_sql("SELECT A.titulo AS titulo, M.nombre AS materia
+                FROM apuntes A INNER JOIN materias M
+                ON M.materias_id = A.materias_id
+                WHERE usuarios_id = ?",[$_SESSION["usuarios_id"]]);
+                if (isset($stmt)) {
+                        $stmt = $stmt->fetchAll() ?? [];
+                    }
+                    else {
+                        $stmt = [];
+                    }
+                foreach ($stmt as $apunte) : ?>
+                    <div class="perfil-item">
+                        <p class="perfil-item-titulo"><?= e($apunte["titulo"] ?? "") ?></p>
+                        <p class="perfil-dato">MATERIA: <span><?= e($apunte["materia"] ?? "") ?></span></p>
+                    </div>
+            <?php endforeach; ?>
+            <?php if (empty($stmt)) { echo '<p class="listado-vacio">Todavía no publicaste apuntes.</p>'; } ?>
         </article>
 
         <!-- GRUPOS DEL USUARIO -->
         <article class="perfil-caja">
             <h2>Tus grupos de estudio:</h2>
-            <?php foreach ($perfil_grupos as $grupo) { ?>
+            <?php 
+                $stmt = ejecutar_consulta_sql("SELECT GE.nombre AS nombre, M.nombre AS materia
+                FROM grupo_estudios GE INNER JOIN materias M
+                ON M.materias_id = GE.materias_id
+                WHERE GE.usuarios_id = ?",[$_SESSION["usuarios_id"]]);
+                if (isset($stmt)) {
+                    $stmt = $stmt->fetchAll() ?? [];
+                }
+                else {
+                    $stmt = [];
+                }
+                foreach ($stmt as $grupo) :
+            ?>
                 <div class="perfil-item">
-                    <p class="perfil-item-titulo"><?= e($grupo["titulo"] ?? "") ?></p>
+                    <p class="perfil-item-titulo"><?= e($grupo["nombre"] ?? "") ?></p>
                     <p class="perfil-dato">MATERIA: <span><?= e($grupo["materia"] ?? "") ?></span></p>
                 </div>
-            <?php } ?>
-            <?php if (empty($perfil_grupos)) { echo '<p class="listado-vacio">Todavía no creaste grupos de estudio.</p>'; } ?>
+            <?php endforeach; ?>
+            <?php if (empty($stmt)) { echo '<p class="listado-vacio">Todavía no creaste grupos de estudio.</p>'; } ?>
         </article>
 
     </section>

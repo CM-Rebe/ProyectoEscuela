@@ -20,8 +20,15 @@ $header_mostrar_buscador = false;
 $header_mostrar_filtro_materia = false;
 $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../php/includes/header.php";
+
 ?>
 
+<main>
+    <a href="html/admin/crud-materias/ver-materias.php">Ver materias</a>
+    <a href="html/admin/crud-materias/crear-materias.php">Crear materia</a>
+    <a href="html/admin/crud-materias/editar-materias.php">Editar materia</a>
+    <a href="html/admin/crud-materias/eliminar-materias.php">Eliminar materia</a>
+</main>
 
 <?php
 $pop_up_error_ruta_redirigir_mensaje = "html/admin/panel-admin.php";

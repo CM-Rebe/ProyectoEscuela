@@ -25,25 +25,38 @@ $header_mostrar_icono_usuario = true;
 require __DIR__ . "/../../../php/includes/header.php";
 
 $stmt = ejecutar_consulta_sql("SELECT materias_id,nombre,curso,descripcion FROM materias",[]);
+
+if (isset($stmt)) {
+    $stmt = $stmt->fetchAll();
+}
+else {
+    $stmt = null;
+}
 ?>
 
 <main>
-    <h2>Materias Existentes:</h2>
-    <?php foreach ($stmt->fetchAll() ?? [] as $i => $materias) {
-        echo '
-        <article>
-            <h3>'.e($materias["nombre"]).''.e($materias["curso"]).'</h3>
-            <p>'.e($materias["descripcion"]).'</p>
-            <form action="html/admin/crud-materias/editar-materias.php" method="POST">
-                <input type="hidden" name="materias_id" value="'.e($materias["materias_id"]).'">
-                <button type="submit">Editar</button>
-            </form>
-            <form action="html/admin/crud-materias/eliminar-materias.php" method="POST">
-                <input type="hidden" name="materias_id" value="'.e($materias["materias_id"]).'">
-                <button type="submit">Eliminar</button>
-            </form>
-        </article>
-        ';
+    <?php
+    if (isset($stmt)) {
+        echo '<h2>Materias Existentes:</h2>';
+        foreach ($stmt as $i => $materias) {
+            echo '
+            <article>
+                <h3>'.e($materias["nombre"]).''.e($materias["curso"]).'</h3>
+                <p>'.e($materias["descripcion"]).'</p>
+                <form action="html/admin/crud-materias/editar-materias.php" method="POST">
+                    <input type="hidden" name="materias_id" value="'.e($materias["materias_id"]).'">
+                    <button type="submit">Editar</button>
+                </form>
+                <form action="html/admin/crud-materias/eliminar-materias.php" method="POST">
+                    <input type="hidden" name="materias_id" value="'.e($materias["materias_id"]).'">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </article>
+            ';
+        }
+    }
+    else {
+        echo "no hay materias ";
     }
 
     ?>
